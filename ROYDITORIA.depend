@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1795713480 source:c:\users\roy\onedrive\desktop\strukturdata\tubes strukdat\royditoria\royditoria.cpp
+	"ROYDITORIA.h"
+
+1795713462 c:\users\roy\onedrive\desktop\strukturdata\tubes strukdat\royditoria\royditoria.h
+	<iostream>
+	<string>
+
+1795713533 source:c:\users\roy\onedrive\desktop\strukturdata\tubes strukdat\royditoria\main.cpp
+	<iostream>
+	"ROYDITORIA.h"
+
