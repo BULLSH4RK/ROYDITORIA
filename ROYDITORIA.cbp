@@ -32,6 +32,8 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="ROYDITORIA.cpp" />
+		<Unit filename="ROYDITORIA.h" />
 		<Unit filename="main.cpp" />
 		<Extensions />
 	</Project>

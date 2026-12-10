@@ -8,7 +8,6 @@ int main() {
 
     Character* head = nullptr;
 
-
     int pilihan;
 
     do {
@@ -26,8 +25,8 @@ int main() {
         cout << "9. Tampilkan Semua Data\n";
         cout << "10. Fight Monster\n";
         cout << "0. Keluar\n";
-        cout << "Pilihan: ";
-        cin >> pilihan;
+
+        pilihan = inputInt("Pilihan: ");
 
         int id, level, jumlah;
         string nama;
@@ -37,8 +36,7 @@ int main() {
 
         if (pilihan == 1) {
 
-            cout << "ID Karakter: ";
-            cin >> id;
+            id = inputInt("ID Karakter: ");
 
             if (findParent(head, id) != nullptr) {
                 cout << "ID sudah digunakan!\n";
@@ -46,23 +44,20 @@ int main() {
                 cout << "Nama Karakter: ";
                 cin >> nama;
 
-                cout << "Level: ";
-                cin >> level;
+                level = inputInt("Level: ");
 
                 insertParent(head, createParent(id, nama, level));
             }
 
         } else if (pilihan == 2) {
 
-            cout << "ID Karakter yang dihapus: ";
-            cin >> id;
+            id = inputInt("ID Karakter yang dihapus: ");
 
             deleteParent(head, id);
 
         } else if (pilihan == 3) {
 
-            cout << "ID Karakter yang dicari: ";
-            cin >> id;
+            id = inputInt("ID Karakter yang dicari: ");
 
             parent = findParent(head, id);
 
@@ -80,20 +75,17 @@ int main() {
 
         } else if (pilihan == 5) {
 
-            cout << "ID Karakter pemilik: ";
-            cin >> id;
+            id = inputInt("ID Karakter pemilik: ");
 
             parent = findParent(head, id);
 
             if (parent != nullptr) {
-                cout << "ID Item: ";
-                cin >> id;
+                id = inputInt("ID Item: ");
 
                 cout << "Nama Item: ";
                 cin >> nama;
 
-                cout << "Jumlah: ";
-                cin >> jumlah;
+                jumlah = inputInt("Jumlah: ");
 
                 insertChild(parent, createChild(id, nama, jumlah));
             } else {
@@ -102,14 +94,12 @@ int main() {
 
         } else if (pilihan == 6) {
 
-            cout << "ID Karakter pemilik: ";
-            cin >> id;
+            id = inputInt("ID Karakter pemilik: ");
 
             parent = findParent(head, id);
 
             if (parent != nullptr) {
-                cout << "ID Item yang dihapus: ";
-                cin >> id;
+                id = inputInt("ID Item yang dihapus: ");
 
                 deleteChild(parent, id);
             } else {
@@ -118,14 +108,12 @@ int main() {
 
         } else if (pilihan == 7) {
 
-            cout << "ID Karakter pemilik: ";
-            cin >> id;
+            id = inputInt("ID Karakter pemilik: ");
 
             parent = findParent(head, id);
 
             if (parent != nullptr) {
-                cout << "ID Item yang dicari: ";
-                cin >> id;
+                id = inputInt("ID Item yang dicari: ");
 
                 item = findChild(parent, id);
 
@@ -142,8 +130,7 @@ int main() {
 
         } else if (pilihan == 8) {
 
-            cout << "ID Karakter: ";
-            cin >> id;
+            id = inputInt("ID Karakter: ");
 
             parent = findParent(head, id);
 
@@ -153,19 +140,15 @@ int main() {
 
             printAll(head);
 
+        } else if (pilihan == 10) {
 
+            id = inputInt("ID Karakter: ");
 
-        }
+            parent = findParent(head, id);
 
-        else if (pilihan == 10) {
-    cout << "ID Karakter: ";
-    cin >> id;
+            fight(parent);
 
-    parent = findParent(head, id);
-
-    fight(parent);
-}
-        else if (pilihan == 0) {
+        } else if (pilihan == 0) {
 
             cout << "Terima kasih telah bermain ROYDITORIA!\n";
 

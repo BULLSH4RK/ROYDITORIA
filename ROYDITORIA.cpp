@@ -1,6 +1,30 @@
 #include "ROYDITORIA.h"
+#include <limits>
+#include <cstdlib>
 
+// Membaca input angka dengan aman
+int inputInt(const string& prompt) {
+    int nilai;
 
+    while (true) {
+        cout << prompt;
+        cin >> nilai;
+
+        if (cin.fail()) {
+            if (cin.eof()) {
+                // Input ditutup (Ctrl+Z / Ctrl+D), hindari loop tak berakhir
+                cout << "\nInput ditutup. Program berhenti.\n";
+                exit(0);
+            }
+            cin.clear();                                         // reset failbit
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // buang sisa input
+            cout << "Input harus berupa angka!\n";
+        } else {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n'); // buang sisa baris
+            return nilai;
+        }
+    }
+}
 
 // Membuat Parent baru
 Character* createParent(int id, string nama, int level) {
@@ -103,8 +127,6 @@ void deleteParent(Character*& head, int id) {
 
     cout << "Karakter berhasil dihapus!\n";
 }
-
-
 
 // Membuat Child baru
 Inventory* createChild(int id, string nama, int jumlah) {
@@ -217,9 +239,6 @@ void deleteChild(Character* parent, int idItem) {
     cout << "Item berhasil dihapus!\n";
 }
 
-
-
-
 // Menampilkan Parent beserta Child
 void printAll(Character* head) {
     if (head == nullptr) {
@@ -276,10 +295,8 @@ void fight(Character* player) {
         cout << "\nHP Monster : " << monsterHP << endl;
         cout << "1. Serang\n";
         cout << "0. Kabur\n";
-        cout << "Pilihan: ";
 
-        int pilihan;
-        cin >> pilihan;
+        int pilihan = inputInt("Pilihan: ");
 
         if (pilihan == 1) {
             damage = player->level * 10;

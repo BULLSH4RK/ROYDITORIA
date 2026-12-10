@@ -23,6 +23,9 @@ struct Character {
     Character* next;
 };
 
+// Input angka yang aman (tidak loop tak berakhir saat input bukan angka)
+int inputInt(const string& prompt);
+
 // Operasi Parent List
 Character* createParent(int id, string nama, int level);
 void insertParent(Character*& head, Character* newParent);
@@ -46,4 +49,3 @@ void printAll(Character* head);
 void deleteAll(Character*& head);
 
 #endif
-
